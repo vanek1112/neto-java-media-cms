@@ -1,0 +1,439 @@
+{
+  "info": {
+    "name": "MediaCMS API",
+    "description": "Postman-коллекция для системы управления контентом медиапортала (MediaCMS).\n\nПеременная `baseUrl` по умолчанию — http://localhost:8080.\n\nПорядок выполнения соответствует демонстрационному сценарию из README.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    },
+    {
+      "key": "articleId",
+      "value": "1"
+    },
+    {
+      "key": "videoId",
+      "value": "1"
+    },
+    {
+      "key": "podcastId",
+      "value": "1"
+    },
+    {
+      "key": "episodeId",
+      "value": "1"
+    },
+    {
+      "key": "commentId",
+      "value": "set-from-create-comment-response"
+    }
+  ],
+  "item": [
+    {
+      "name": "Articles",
+      "item": [
+        {
+          "name": "Create article",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/articles",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "articles"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Demo article\",\n  \"content\": \"Text of the demo article\",\n  \"author\": \"Demo Author\",\n  \"publishedAt\": \"2026-01-15T10:00:00Z\"\n}"
+            }
+          }
+        },
+        {
+          "name": "List articles",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/articles",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "articles"]
+            }
+          }
+        },
+        {
+          "name": "Get article by id",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/articles/{{articleId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "articles", "{{articleId}}"]
+            }
+          }
+        },
+        {
+          "name": "Update article",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/articles/{{articleId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "articles", "{{articleId}}"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Updated article\",\n  \"content\": \"Updated text\",\n  \"author\": \"Demo Author\",\n  \"publishedAt\": \"2026-02-01T09:00:00Z\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Delete article",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{baseUrl}}/api/articles/{{articleId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "articles", "{{articleId}}"]
+            }
+          }
+        },
+        {
+          "name": "Get missing article (404)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/articles/999999",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "articles", "999999"]
+            }
+          }
+        },
+        {
+          "name": "Create invalid article (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/articles",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "articles"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"\",\n  \"content\": \"\",\n  \"author\": \"\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Videos",
+      "item": [
+        {
+          "name": "Create video",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/videos",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "videos"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Demo video\",\n  \"url\": \"https://cdn.example.com/videos/demo.mp4\",\n  \"durationSeconds\": 310\n}"
+            }
+          }
+        },
+        {
+          "name": "List videos",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/videos",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "videos"]
+            }
+          }
+        },
+        {
+          "name": "Get video by id",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/videos/{{videoId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "videos", "{{videoId}}"]
+            }
+          }
+        },
+        {
+          "name": "Update video",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/videos/{{videoId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "videos", "{{videoId}}"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Updated video\",\n  \"url\": \"https://cdn.example.com/videos/demo-v2.mp4\",\n  \"durationSeconds\": 320\n}"
+            }
+          }
+        },
+        {
+          "name": "Delete video",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{baseUrl}}/api/videos/{{videoId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "videos", "{{videoId}}"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Podcasts",
+      "item": [
+        {
+          "name": "Create podcast",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/podcasts",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "podcasts"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"DevTalk\"\n}"
+            }
+          }
+        },
+        {
+          "name": "List podcasts",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/podcasts",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "podcasts"]
+            }
+          }
+        },
+        {
+          "name": "Get podcast with episodes",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/podcasts/{{podcastId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "podcasts", "{{podcastId}}"]
+            }
+          }
+        },
+        {
+          "name": "Update podcast",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/podcasts/{{podcastId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "podcasts", "{{podcastId}}"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"DevTalk — updated\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Add episode",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/podcasts/{{podcastId}}/episodes",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "podcasts", "{{podcastId}}", "episodes"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"episodeNumber\": 1,\n  \"title\": \"Pilot episode\",\n  \"audioUrl\": \"https://cdn.example.com/podcasts/episode-01.mp3\",\n  \"durationSeconds\": 2340\n}"
+            }
+          }
+        },
+        {
+          "name": "Update episode",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/podcasts/{{podcastId}}/episodes/{{episodeId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "podcasts", "{{podcastId}}", "episodes", "{{episodeId}}"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"episodeNumber\": 1,\n  \"title\": \"Pilot episode (remastered)\",\n  \"audioUrl\": \"https://cdn.example.com/podcasts/episode-01-v2.mp3\",\n  \"durationSeconds\": 2400\n}"
+            }
+          }
+        },
+        {
+          "name": "Delete episode",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{baseUrl}}/api/podcasts/{{podcastId}}/episodes/{{episodeId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "podcasts", "{{podcastId}}", "episodes", "{{episodeId}}"]
+            }
+          }
+        },
+        {
+          "name": "Delete podcast (cascade)",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{baseUrl}}/api/podcasts/{{podcastId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "podcasts", "{{podcastId}}"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Content & comments",
+      "item": [
+        {
+          "name": "Unified content read (cached)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/content/article/{{articleId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "content", "article", "{{articleId}}"]
+            }
+          }
+        },
+        {
+          "name": "Register view",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{baseUrl}}/api/content/article/{{articleId}}/view",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "content", "article", "{{articleId}}", "view"]
+            }
+          }
+        },
+        {
+          "name": "Popular content (top-10 per hour)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/content/popular?period=hour",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "content", "popular"],
+              "query": [
+                { "key": "period", "value": "hour" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Create comment",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/content/article/{{articleId}}/comments",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "content", "article", "{{articleId}}", "comments"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"author\": \"Alice\",\n  \"text\": \"Great article!\",\n  \"metadata\": {\n    \"source\": \"web\",\n    \"rating\": 5\n  }\n}"
+            }
+          }
+        },
+        {
+          "name": "Add nested reply",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/content/article/{{articleId}}/comments/{{commentId}}/replies",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "content", "article", "{{articleId}}", "comments", "{{commentId}}", "replies"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"author\": \"Bob\",\n  \"text\": \"Totally agree\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Get comment tree",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/content/article/{{articleId}}/comments",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "content", "article", "{{articleId}}", "comments"]
+            }
+          }
+        },
+        {
+          "name": "Comment for missing content (404)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/content/article/999999/comments",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "content", "article", "999999", "comments"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"author\": \"Alice\",\n  \"text\": \"Hi\"\n}"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
