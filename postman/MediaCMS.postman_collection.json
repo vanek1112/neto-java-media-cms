@@ -1,7 +1,7 @@
 {
   "info": {
     "name": "MediaCMS API",
-    "description": "Postman-коллекция для системы управления контентом медиапортала (MediaCMS).\n\nПеременная `baseUrl` по умолчанию — http://localhost:8080.\n\nПорядок выполнения соответствует демонстрационному сценарию из README.",
+    "description": "Postman-коллекция для системы управления контентом медиапортала (MediaCMS).\n\nПеременная `baseUrl` по умолчанию - http://localhost:8080.\n\nПорядок выполнения соответствует демонстрационному сценарию из README.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "variable": [
@@ -265,7 +265,7 @@
             },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"title\": \"DevTalk — updated\"\n}"
+              "raw": "{\n  \"title\": \"DevTalk - updated\"\n}"
             }
           }
         },
